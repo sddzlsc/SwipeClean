@@ -53,7 +53,7 @@ SwipeClean 是一个原生 SwiftUI / iOS 17+ 应用：全屏卡片上滑下一�
 - 应用内与商店元数据均覆盖 **50 个 App Store Connect 本地化语言代码**（含阿拉伯语、希伯来语、乌尔都语的 RTL 布局支持）：
   `ar-SA bn-BD ca cs da de-DE el en-AU en-CA en-GB en-US es-ES es-MX fi fr-CA fr-FR gu-IN he hi hr hu id it ja kn-IN ko ml-IN mr-IN ms nl-NL no or-IN pa-IN pl pt-BR pt-PT ro ru sk sl-SI sv ta-IN te-IN th tr uk ur-PK vi zh-Hans zh-Hant`
 - 运行时字符串使用本地 `Localizer` 读取编译后的资源；“系统语言”按 iPhone 语言自动匹配；用户可在设置内即时切换 50 种语言（不重启）。
-- 商店元数据：`marketing/metadata` 与 `marketing/store/`；本地化截图：`marketing/screenshots/`。
+- 商店元数据：`metadata/`（`app-info/` 与 `version/1.0/`，50 语言）、`marketing/iap_localizations.json`；本地化截图：`marketing/screenshots/`（50 语言、151 张，已上传 App Store Connect）。
 
 ## 构建
 
@@ -95,11 +95,18 @@ UI 测试会自动处理“允许访问所有照片”系统弹窗；运行前�
 
 ## 截图与上架
 
-- `screenshots/raw`：iPhone 17 Pro Max 真实模拟器截图（1320×2868，App Store 6.9" / 6.5" 槽位兼容尺寸以 ASC 校验为准）。
-- `marketing/screenshots`：带本地化标题的商店截图成品。
-- `marketing/metadata`：`asc metadata` 规范目录或已生成的本地化元数据。
-- `docs/app-store-submission.md`：上架配置、审核备注、合规与当前真实状态。
+- `screenshots/export_final`：XCUITest 导出的 iPhone 17 Pro Max 真实本地化截图附件（1320×2868，App Store `APP_IPHONE_67` 槽位）。
+- `marketing/screenshots`：按 locale 组织的商店截图成品（swipe / smart / library，en-US 另有 Pro 付费墙图）；`marketing/screenshots_overview.jpg` 是 50 语言一览。
+- `metadata/`：`asc metadata` 规范目录与已推送到 App Store Connect 的 50 语言元数据。
+- `docs/app-store-submission.md`：上架配置、审核提交记录、合规与当前真实状态。
 - 已安装的 asc CLI（7.19.2）与 `asc-*` skills 用于签名、Build 上传、元数据、IAP、审核与发布。
+
+## 上架状态（2026-12-17 UTC）
+
+- App Store 版本 **1.0 (build 1)** 与一次性买断 IAP（`com.wanwei.swipeclean.pro`）已于 `2026-12-17T13:40:56Z` 一起提交 App Review。
+- 当前状态：**WAITING_FOR_REVIEW**（等待 Apple 审核，尚未上架）；审核通过后自动发布。
+- 审核提交 ID：`09ff1e3f-efdf-4b11-961d-e2b167dde94a`。
+- 归档、签名 IPA、App Store 元数据（50 语言）、151 张本地化截图、IAP 本地化与审核截图、隐私标签与网页合规声明均已提交/收集完毕；`asc validate` 最终 0 errors / 0 blockers。
 
 ## 目录
 
