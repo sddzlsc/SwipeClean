@@ -106,7 +106,7 @@ UI 测试会自动处理“允许访问所有照片”系统弹窗；运行前�
 - App Store 版本 **1.0 (build 1)** 与一次性买断 IAP（`com.wanwei.swipeclean.pro`）已于 `2026-12-17T13:40:56Z` 一起提交 App Review。
 - 当前状态：**WAITING_FOR_REVIEW**（等待 Apple 审核，尚未上架）；审核通过后自动发布。
 - 审核提交 ID：`09ff1e3f-efdf-4b11-961d-e2b167dde94a`。
-- 归档、签名 IPA、App Store 元数据（50 语言）、151 张本地化截图、IAP 本地化与审核截图、隐私标签与网页合规声明均已提交/收集完毕；`asc validate` 最终 0 errors / 0 blockers。
+- 归档、签名 IPA、App Store 元数据（50 语言）、151 张本地化截图、IAP 本地化与审核截图、隐私标签与网页合规声明均已提交/收集完毕；提交前 `asc validate` 0 errors / 0 blockers（44 条关键词重复提示不影响提交；提交后版本锁定不可编辑属正常状态）。
 
 ## 目录
 
