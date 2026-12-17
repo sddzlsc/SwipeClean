@@ -13,7 +13,7 @@ Test Case '-[SwipeCleanUITests.SwipeCleanUITests testCoreFlow]' passed (27.113 s
 - **7/7 unit tests passed**: filter criteria (type/size/resolution/favorites/pending), date/month filters, local JSON persistence round trip, 50 App Store locales list, dHash stability + Hamming distance, duplicate engine (exact/similar/burst/video), image feature extraction and quality report.
 - **testCoreFlow UI test passed**: onboarding/permission handling → Swipe keep → undo → exact duplicate scan → Library selection → Settings → language sheet.
 - **testScreenshotLocales UI test passed** for all 50 locales: `1430.644 seconds`. It rebooted/relaunched the app per locale via `-AppleLanguages`/`-AppleLocale`, kept local scan state, and captured Swipe, Smart, Library and paywall screenshots into XCUITest attachments.
-- **Screenshot export:** 200 attachments (50 locales × 4), 151 prepared for upload (en-US has 4; other locales have 3 because the paywall screenshot shows the US list price). All 151 reached `COMPLETE` in App Store Connect with 0 failures; `asc validate` final summary: `errors: 0, warnings: 45, infos: 3, blocking: 0`.
+- **Screenshot export:** 200 attachments (50 locales × 4), 151 prepared for upload (en-US has 4; other locales have 3 because the paywall screenshot shows the US list price). All 151 reached `COMPLETE` in App Store Connect with 0 failures. Pre-submission `asc validate`: `errors: 0, warnings: 45 (44 keyword-overlap + 1 IAP review-readiness advisory), infos: 3, blocking: 0`.
 - **Build validation:** `asc xcode validate` reported `VERIFY SUCCEEDED with no errors, 1 warning` (iOS 26.1 SDK notice with an April 2027 SDK floor). Uploaded build processing state `VALID`; `asc publish appstore` reported `uploaded: true, attached: true, submitted: false` before the explicit review submission.
 - **App Store submission:** version + IAP both attached to review submission `09ff1e3f-efdf-4b11-961d-e2b167dde94a`; `WAITING_FOR_REVIEW` at `2026-12-17T13:40:56Z`. Not yet approved or publicly released.
 
@@ -36,7 +36,7 @@ Test Case '-[SwipeCleanUITests.SwipeCleanUITests testCoreFlow]' passed (27.113 s
 ## Residual non-blocking warnings
 
 - 44 metadata warnings: localized keyword fields repeat words from the app name or subtitle. They neither block submission nor hide the metadata; they are ASO optimization suggestions.
-- 1 IAP readiness warning was cleared once the IAP version was added to the review submission.
+- The IAP readiness advisory was cleared by adding the IAP version to the review submission; after submission the IAP state is `WAITING_FOR_REVIEW`. Running `asc validate` after submission now reports `version.state.editable` because the version is locked for review — that is expected, not a submission blocker.
 - Info-level advisories remain because public APIs cannot independently verify App Privacy publish state or iPad screenshot needs; the App Privacy “Data Not Collected” state was published earlier and the app targets iPhone only.
 
 ## Artifacts
