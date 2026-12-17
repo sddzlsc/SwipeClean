@@ -90,7 +90,7 @@ This file records the real identifiers and the verified state of the first App S
 - [x] Release build archived, signed, validated, uploaded and processed
 - [x] Version screenshots uploaded — 50 locale sets, 151 images, all COMPLETE
 - [x] Build attached to version 1.0
-- [x] `asc validate` zero errors, zero blockers (45 informational/warning keyword-overlap notices; not blocking)
+- [x] Pre-submission `asc validate` zero errors, zero blockers (44 keyword-overlap warnings plus 1 IAP advisory until the IAP was added to the submission; the IAP is now `WAITING_FOR_REVIEW`)
 - [x] Submitted for App Review — `WAITING_FOR_REVIEW`, not yet approved/released
 
 ## Submission record
@@ -103,7 +103,9 @@ This file records the real identifiers and the verified state of the first App S
 | Submission state | `WAITING_FOR_REVIEW` |
 | IAP state | `WAITING_FOR_REVIEW` |
 | Review items | App Store version `1.0` + in-app purchase version `0948e463-6a55-4e2f-9294-94e7a3aeb719` |
-| Final public-API validation | 0 errors, 0 blocking, 45 warnings (localized keyword repetition), 3 infos |
+| Pre-submission public-API validation | 0 errors, 0 blocking, 45 warnings (44 localized keyword repetition + 1 IAP advisory), 3 infos |
+
+After submission the version is locked: a subsequent `asc validate` shows the expected `version.state.editable` condition and the 44 keyword-overlap warnings. This is normal for `WAITING_FOR_REVIEW`; it is not a review blocker.
 
 ### Web-only compliance declarations collected (required before submission)
 
