@@ -101,12 +101,13 @@ UI 测试会自动处理“允许访问所有照片”系统弹窗；运行前�
 - `docs/app-store-submission.md`：上架配置、审核提交记录、合规与当前真实状态。
 - 已安装的 asc CLI（7.19.2）与 `asc-*` skills 用于签名、Build 上传、元数据、IAP、审核与发布。
 
-## 上架状态（2026-12-17 UTC）
+## 上架状态（2026-12-18 UTC）
 
-- App Store 版本 **1.0 (build 1)** 与一次性买断 IAP（`com.wanwei.swipeclean.pro`）已于 `2026-12-17T13:40:56Z` 一起提交 App Review。
-- 当前状态：**WAITING_FOR_REVIEW**（等待 Apple 审核，尚未上架）；审核通过后自动发布。
-- 审核提交 ID：`09ff1e3f-efdf-4b11-961d-e2b167dde94a`。
-- 归档、签名 IPA、App Store 元数据（50 语言）、151 张本地化截图、IAP 本地化与审核截图、隐私标签与网页合规声明均已提交/收集完毕；提交前 `asc validate` 0 errors / 0 blockers（44 条关键词重复提示不影响提交；提交后版本锁定不可编辑属正常状态）。
+- App Store 版本 **1.0 (build 2)** 与一次性买断 IAP（`com.wanwei.swipeclean.pro`）已于 `2026-12-18T04:04:52Z` 一起提交 App Review，当前 **WAITING_FOR_REVIEW**（尚未上架）；审核通过后自动发布。审核提交 ID：`6612fe8c-e1ad-4fb7-a348-6310148fc39c`。
+- build 2 是针对用户反馈的 Tab 加载卡顿修复版（主线程 PhotoKit 全库枚举与文件大小读取移出主线程并分批发布、启动不再等待 StoreKit、场景恢复不再无条件整库刷新、修复 Smart 的 O(n²) 统计与 Library 重复排序、增加图片查找和缩略图缓存）。详见 [docs/performance-fix-build2.md](docs/performance-fix-build2.md)。
+- 原 build 1 的审核提交 `09ff1e3f-efdf-4b11-961d-e2b167dde94a` 已撤回（取消），版本仍为 1.0；build 2 ID `b809285f-556c-48d0-8ac6-4943f180fcf4` 已附加到版本。
+- TestFlight 公测链接（build 2 的 Beta App Review 已通过）：https://testflight.apple.com/join/qmszfdRb 。内部测试组也已有 build 2。
+- 归档、签名 IPA、App Store 元数据（50 语言）、151 张本地化截图、IAP 本地化与审核截图、隐私标签与网页合规声明均已提交/收集完毕；build 2 提交前 `asc validate` 0 errors / 0 blockers。
 
 ## 目录
 
