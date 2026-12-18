@@ -1,6 +1,6 @@
 # SwipeClean App Store submission record
 
-This file records the real identifiers and the verified state of the first App Store submission. Account credentials, API keys, cookies, and signing private keys are never included.
+This file records the real identifiers and the verified state of the App Store submission, including the build-2 performance replacement. Account credentials, API keys, cookies, and signing private keys are never included.
 
 ## App identity
 
@@ -12,7 +12,7 @@ This file records the real identifiers and the verified state of the first App S
 | Apple ID / team | `7FS8WXSNF7` (Beijing Wanwei Suda Technology Co., Ltd.) |
 | Primary locale | `en-US` |
 | English name | `SwipeClean: Offline Cleanup` |
-| Version / planned build | `1.0` / `1` |
+| Version / submitted build | `1.0` / `2` (build 1 superseded after user-reported tab loading slowness) |
 | Version resource ID | `1bbc1477-d1b0-4572-8375-e49b1d911f7f` |
 | App Info ID | `da2aac2b-3e86-4dca-8e60-95406d5b75d2` |
 | en-US version localization ID | `f18f729e-a234-4ee7-be80-56c5366e9dad` |
@@ -73,7 +73,9 @@ This file records the real identifiers and the verified state of the first App S
 - No private keys, `.p12` files, cookies, or API keys are committed.
 - Release archive: `.build/SwipeClean.xcarchive`; signed IPA `.build/export/SwipeClean.ipa`.
 - `asc xcode validate` succeeded (one non-blocking warning about the iOS 26.1 SDK and a future April 2027 SDK floor).
-- Uploaded build ID: `fb8aed63-c45b-46c7-8025-de6e15168837` — build number `1`, version `1.0`, processing state `VALID`, `APP_STORE_ELIGIBLE`, attached to version `1.0`.
+- Current build ID: `b809285f-556c-48d0-8ac6-4943f180fcf4` — build number `2`, version `1.0`, processing state `VALID`, `APP_STORE_ELIGIBLE`, attached to version `1.0`.
+- Previous build ID: `fb8aed63-c45b-46c7-8025-de6e15168837` — build number `1`, version `1.0`; superseded by build 2 after the tab-loading performance fix.
+- Build 2 verification: unit tests 8/8, core UI flow passed, large-library simulator smoke (506 photos) passed, Release IPA validated by Apple (only the non-blocking April 2027 SDK-floor notice).
 
 ## Submission checklist
 
@@ -91,14 +93,15 @@ This file records the real identifiers and the verified state of the first App S
 - [x] Version screenshots uploaded — 50 locale sets, 151 images, all COMPLETE
 - [x] Build attached to version 1.0
 - [x] Pre-submission `asc validate` zero errors, zero blockers (44 keyword-overlap warnings plus 1 IAP advisory until the IAP was added to the submission; the IAP is now `WAITING_FOR_REVIEW`)
-- [x] Submitted for App Review — `WAITING_FOR_REVIEW`, not yet approved/released
+- [x] Build 2 re-archived, validated, uploaded, processed and attached — 1.0 (2) submitted for App Review and `WAITING_FOR_REVIEW`, not yet approved/released
 
 ## Submission record
 
 | Field | Value |
 | --- | --- |
-| Review submission ID | `09ff1e3f-efdf-4b11-961d-e2b167dde94a` |
-| Submitted at (UTC) | `2026-12-17T13:40:56.092Z` |
+| Review submission ID | `6612fe8c-e1ad-4fb7-a348-6310148fc39c` |
+| Submitted at (UTC) | `2026-12-18T04:04:52.353Z` |
+| Current build | `b809285f-556c-48d0-8ac6-4943f180fcf4` — version 1.0, build 2 |
 | App version state | `WAITING_FOR_REVIEW` |
 | Submission state | `WAITING_FOR_REVIEW` |
 | IAP state | `WAITING_FOR_REVIEW` |
@@ -106,6 +109,27 @@ This file records the real identifiers and the verified state of the first App S
 | Pre-submission public-API validation | 0 errors, 0 blocking, 45 warnings (44 localized keyword repetition + 1 IAP advisory), 3 infos |
 
 After submission the version is locked: a subsequent `asc validate` shows the expected `version.state.editable` condition and the 44 keyword-overlap warnings. This is normal for `WAITING_FOR_REVIEW`; it is not a review blocker.
+
+**Build 1 history:** submission `09ff1e3f-efdf-4b11-961d-e2b167dde94a` was submitted on `2026-12-17T13:40:56.092Z` and remained `WAITING_FOR_REVIEW`. On 2026-12-18 the user reported slow tab loading; build 1 was withdrawn (cancelled, submission state `COMPLETE`) and build 2 was attached and resubmitted under submission `6612fe8c-e1ad-4fb7-a348-6310148fc39c`. The IAP returned to `READY_TO_SUBMIT`, was re-added to the new submission, and is again `WAITING_FOR_REVIEW`. The pre-submission build-2 validation was 0 errors / 0 blockers.
+
+## TestFlight public beta
+
+| Field | Value |
+| --- | --- |
+| Public TestFlight link | https://testflight.apple.com/join/qmszfdRb |
+| Beta group | `SwipeClean Testers` (`fe750e98-2e2d-426a-ae46-552ee80e1131`, external) |
+| Public link ID | `qmszfdRb` (enabled; tester limit 1000; feedback enabled) |
+| Builds in group | `fb8aed63-c45b-46c7-8025-de6e15168837` — version 1.0, build 1; `b809285f-556c-48d0-8ac6-4943f180fcf4` — version 1.0, build 2 |
+| Beta App Review detail | `6848626108` (contact filled; no demo account required) |
+| Beta app description / feedback email | Set for en-US; feedback goes to `sddzlsc@163.com` |
+| What to Test | en-US and Chinese testing instructions saved on build 1 |
+| Beta App Review submissions | build 1 `fb8aed63-…` — **APPROVED**; build 2 `b809285f-…` — **APPROVED** |
+| Internal beta group | `SwipeClean Internal` (`e6c2ac92-5c66-4c02-b543-d07dc46d2ddc`, internal, access-all-builds) |
+| Internal tester invite | `sddzlsc@163.com` — tester `25eb74ac-252d-42f0-a911-c797a95ff816`, state `INVITED`; invitation `5d954baa-7b39-43e5-b285-a6273fd695eb` |
+
+The public link is now active: Beta App Review approved build 1 and then build 2. Opening the link installs build 2 (the performance fix) through TestFlight on an iPhone running iOS 17 or later (iPhone 15 Pro is supported). TestFlight from the App Store is required; no UDID or developer account is needed.
+
+For immediate access, the account-holder email `sddzlsc@163.com` was also added as an internal tester and an invitation email was sent; the internal group has access to all builds and already lists both build 1 and build 2. Open the invitation on the iPhone signed in with that Apple ID to accept and install the latest build 2.
 
 ### Web-only compliance declarations collected (required before submission)
 
