@@ -1,6 +1,16 @@
-# SwipeClean QA report — version 1.0 (build 1)
+# SwipeClean QA report — version 1.0 (builds 1 and 2)
 
 Environment: Xcode 26.1.1 / iOS 26.1 Simulator SDK, isolated iPhone 17 Pro Max Simulator named **SwipeClean QA** (UDID `3877B811-8029-4330-8937-9A25F97967F0`), 1320×2868 captures, status bar overridden to 9:41 and battery 100%. The simulator Photos library was seeded with 15 photos, 6 videos and 3 local audio fixtures; two video copies and one photo copy were used for local duplicate tests. No physical-device testing was performed.
+
+## Build 2 performance re-test (2026-12-18)
+
+See [performance-fix-build2.md](performance-fix-build2.md) for the root causes and implementation details. Summary after the tab-loading fixes:
+
+- **8/8 unit tests passed**, including the new O(n²) regression test (`recommendedDeletionIDs` over 20,000 reports in 0.006 s).
+- **testCoreFlow passed (27.1 s)**; preview smoke UI test passed with 21 items (20.2 s) and on an isolated iPhone 17 Pro simulator with **506 photos** (21.0 s).
+- All visible Library thumbnails loaded on both previews; the 506-photo Library header reported `506 items · 181.9 MB`.
+- Build 2 (1.0 build 2, ID `b809285f-556c-48d0-8ac6-4943f180fcf4`) archived, Apple-validated, uploaded and attached. Build 1 review submission was withdrawn and version 1.0 + IAP were resubmitted under `6612fe8c-e1ad-4fb7-a348-6310148fc39c` at `2026-12-18T04:04:52Z` (`WAITING_FOR_REVIEW`).
+- TestFlight: build 1 and build 2 Beta App Review both `APPROVED`; public link active; internal group lists both builds.
 
 ## Final regression run (after localization)
 
@@ -15,7 +25,7 @@ Test Case '-[SwipeCleanUITests.SwipeCleanUITests testCoreFlow]' passed (27.113 s
 - **testScreenshotLocales UI test passed** for all 50 locales: `1430.644 seconds`. It rebooted/relaunched the app per locale via `-AppleLanguages`/`-AppleLocale`, kept local scan state, and captured Swipe, Smart, Library and paywall screenshots into XCUITest attachments.
 - **Screenshot export:** 200 attachments (50 locales × 4), 151 prepared for upload (en-US has 4; other locales have 3 because the paywall screenshot shows the US list price). All 151 reached `COMPLETE` in App Store Connect with 0 failures. Pre-submission `asc validate`: `errors: 0, warnings: 45 (44 keyword-overlap + 1 IAP review-readiness advisory), infos: 3, blocking: 0`.
 - **Build validation:** `asc xcode validate` reported `VERIFY SUCCEEDED with no errors, 1 warning` (iOS 26.1 SDK notice with an April 2027 SDK floor). Uploaded build processing state `VALID`; `asc publish appstore` reported `uploaded: true, attached: true, submitted: false` before the explicit review submission.
-- **App Store submission:** version + IAP both attached to review submission `09ff1e3f-efdf-4b11-961d-e2b167dde94a`; `WAITING_FOR_REVIEW` at `2026-12-17T13:40:56Z`. Not yet approved or publicly released.
+- **Build 1 App Store submission (superseded, withdrawn):** version + IAP both attached to review submission `09ff1e3f-efdf-4b11-961d-e2b167dde94a`; `WAITING_FOR_REVIEW` at `2026-12-17T13:40:56Z`. It was cancelled on 2026-12-18 to submit build 2. The build 2 submission (see above) is currently waiting for review.
 
 ## Resolved QA findings
 
